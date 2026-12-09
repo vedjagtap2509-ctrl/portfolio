@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ved Vikram Jagtap — AIML Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind font stack using Inter
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Accessible keyboard focus ring across dark and light themes */
+    :focus-visible {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body
+  data-theme="tokyo"
+  class="bg-[#070b18] text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden transition-colors duration-200"
+>
+  <!-- Ambient radial background wash updated per active theme -->
+  <div
+    id="themeBackdrop"
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 -z-10 transition-opacity duration-300"
+    style="background: radial-gradient(60% 42% at 18% 0%, rgba(99, 102, 241, 0.24), transparent 70%), radial-gradient(48% 36% at 88% 8%, rgba(56, 189, 248, 0.14), transparent 72%), radial-gradient(45% 40% at 50% 100%, rgba(244, 63, 94, 0.10), transparent 70%);"
+  ></div>
+
+  <!-- Sticky Responsive Header -->
+  <header
+    id="siteHeader"
+    class="sticky top-0 z-40 border-b border-indigo-400/25 bg-[#070b18]/85 backdrop-blur-md transition-colors duration-200"
+  >
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+      <a
+        href="#top"
+        class="flex items-center gap-2.5 rounded-xl p-1.5 text-sm font-semibold tracking-tight hover:text-indigo-300 transition"
+      >
+        <span
+          class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300 ring-1 ring-indigo-400/35"
+        >
+          VJ
+        </span>
+        <span>Ved Vikram Jagtap</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 text-sm">
+        <a href="#about" class="rounded-xl px-3 py-2 hover:bg-indigo-500/15 transition">About</a>
+        <a href="#education" class="rounded-xl px-3 py-2 hover:bg-indigo-500/15 transition">Education &amp; Goals</a>
+        <a href="#roadmap" class="rounded-xl px-3 py-2 hover:bg-indigo-500/15 transition">Roadmap</a>
+        <a href="#blueprints" class="rounded-xl px-3 py-2 hover:bg-indigo-500/15 transition">Planned Builds</a>
+        <a href="#contact" class="rounded-xl px-3 py-2 hover:bg-indigo-500/15 transition">Contact</a>
+      </nav>
+
+      <!-- Theme Switcher + Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <label class="flex items-center gap-1.5 text-xs">
+          <span class="sr-only">Background theme</span>
+          <select
+            id="themeSelect"
+            aria-label="Background theme"
+            class="rounded-xl border border-indigo-400/30 bg-slate-900/90 px-3 py-2 text-xs font-medium text-slate-100 cursor-pointer"
+          >
+            <option value="tokyo">Tokyo Night</option>
+            <option value="paper">Warm Paper</option>
+            <option value="forest">Forest Terminal</option>
+          </select>
+        </label>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Toggle mobile menu"
+          class="md:hidden inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 p-3 text-slate-100 hover:border-indigo-400 transition"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <nav
+      id="mobileMenu"
+      aria-label="Mobile navigation"
+      class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 py-3 text-slate-100"
+    >
+      <div class="flex flex-col gap-1 text-sm">
+        <a href="#about" class="mobile-nav-link rounded-xl px-3 py-3 hover:bg-indigo-500/20">About</a>
+        <a href="#education" class="mobile-nav-link rounded-xl px-3 py-3 hover:bg-indigo-500/20">Education &amp; Goals</a>
+        <a href="#roadmap" class="mobile-nav-link rounded-xl px-3 py-3 hover:bg-indigo-500/20">Roadmap</a>
+        <a href="#blueprints" class="mobile-nav-link rounded-xl px-3 py-3 hover:bg-indigo-500/20">Planned Builds</a>
+        <a href="#contact" class="mobile-nav-link rounded-xl px-3 py-3 hover:bg-indigo-500/20">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12 space-y-14 sm:space-y-16">
+    <!-- Hero Intro -->
+    <section
+      id="about"
+      class="theme-card rounded-2xl border border-indigo-400/25 bg-[#0e152b]/90 p-6 sm:p-10 shadow-2xl shadow-black/35"
+    >
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <span class="rounded-full bg-indigo-500/20 px-3 py-1 font-medium text-indigo-200 ring-1 ring-indigo-400/35">
+          Diploma in AIML · Year 1
+        </span>
+        <span class="rounded-full bg-slate-800/90 px-3 py-1 text-slate-200 ring-1 ring-slate-700">
+          Zeal Polytechnic, Pune
+        </span>
+        <span class="rounded-full bg-rose-500/15 px-3 py-1 text-rose-200 ring-1 ring-rose-400/30">
+          Goal: Work in Japan
+        </span>
+      </div>
+
+      <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-white">
+        Ved Vikram Jagtap
+      </h1>
+
+      <p class="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-200">
+        I am a first-year diploma student in <strong>AI &amp; Machine Learning</strong> at Zeal Polytechnic, Pune.
+        My goal is to become a dependable <strong>AI/ML engineer</strong> and eventually work in <strong>Japan</strong>.
+      </p>
+
+      <p class="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-300">
+        My hobby is watching <strong>anime</strong>, which gives me fun ideas for small text, dataset, and
+        recommendation exercises. Since I am just getting started, every build below is labeled
+        <strong>Planned / Starter</strong> rather than finished work.
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href="#blueprints"
+          class="inline-flex items-center justify-center rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-400 transition"
+        >
+          Explore Planned Builds
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-indigo-400 transition"
+        >
+          Contact &amp; Outreach Draft
+        </a>
+      </div>
+    </section>
+
+    <!-- Education & Goals Cards -->
+    <section id="education" aria-labelledby="educationHeading" class="space-y-5">
+      <div class="space-y-1">
+        <h2 id="educationHeading" class="text-2xl sm:text-3xl font-bold tracking-tight">
+          Education &amp; Goals
+        </h2>
+        <p class="text-sm sm:text-base opacity-80">
+          Only verified facts from where I am right now—no inflated claims.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <!-- Education Card -->
+        <article class="theme-card rounded-2xl border border-indigo-400/25 bg-[#0e152b]/90 p-6 shadow-lg shadow-black/25 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-semibold text-white">Education</h3>
+            <span class="rounded-lg bg-indigo-500/20 px-2.5 py-1 text-xs font-medium text-indigo-200">
+              Current
+            </span>
+          </div>
+
+          <dl class="space-y-3 text-sm text-slate-200">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+              <dt class="text-xs text-slate-400">Program</dt>
+              <dd class="mt-1 font-medium text-white">
+                First-Year Diploma in AI &amp; Machine Learning (AIML)
+              </dd>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+              <dt class="text-xs text-slate-400">Institute</dt>
+              <dd class="mt-1 font-medium text-white">Zeal Polytechnic, Pune</dd>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+              <dt class="text-xs text-slate-400">10th Grade Score</dt>
+              <dd class="mt-1 font-medium text-white">72%</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Goals & Hobby Card -->
+        <article class="theme-card rounded-2xl border border-indigo-400/25 bg-[#0e152b]/90 p-6 shadow-lg shadow-black/25 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-semibold text-white">Goals &amp; Hobby</h3>
+            <span class="rounded-lg bg-sky-500/20 px-2.5 py-1 text-xs font-medium text-sky-200">
+              Direction
+            </span>
+          </div>
+
+          <ul class="space-y-3 text-sm text-slate-200">
+            <li class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+              <strong class="block text-white">Become a strong AI/ML engineer</strong>
+              <span class="mt-1 block text-slate-300">
+                Build steady habits alongside diploma coursework through small, finished exercises.
+              </span>
+            </li>
+            <li class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+              <strong class="block text-white">Work in Japan</strong>
+              <span class="mt-1 block text-slate-300">
+                Long-term career goal combining engineering discipline, clear notes, and language study.
+              </span>
+            </li>
+            <li class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+              <strong class="block text-white">Hobby: Watching anime</strong>
+              <span class="mt-1 block text-slate-300">
+                Keeps practice enjoyable by inspiring small text, dataset, and recommendation ideas.
+              </span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Roadmap Tabs -->
+    <section id="roadmap" aria-labelledby="roadmapHeading" class="space-y-5">
+      <div class="space-y-1">
+        <h2 id="roadmapHeading" class="text-2xl sm:text-3xl font-bold tracking-tight">
+          Roadmap
+        </h2>
+        <p class="text-sm sm:text-base opacity-80">
+          Select a stage to see how year one connects to long-term work in Japan.
+        </p>
+      </div>
+
+      <div class="theme-card rounded-2xl border border-indigo-400/25 bg-[#0e152b]/90 p-5 sm:p-6 shadow-lg shadow-black/25 space-y-5">
+        <div role="tablist" aria-label="Roadmap stages" class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            role="tab"
+            id="tab-year1"
+            data-roadmap-tab="year1"
+            aria-selected="true"
+            aria-controls="roadmapPanel"
+            class="roadmap-tab rounded-xl px-4 py-3 text-sm font-semibold transition"
+          >
+            Year 1 Foundation
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-habit"
+            data-roadmap-tab="habit"
+            aria-selected="false"
+            aria-controls="roadmapPanel"
+            class="roadmap-tab rounded-xl px-4 py-3 text-sm font-semibold transition"
+          >
+            Build Habit
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-japan"
+            data-roadmap-tab="japan"
+            aria-selected="false"
+            aria-controls="roadmapPanel"
+            class="roadmap-tab rounded-xl px-4 py-3 text-sm font-semibold transition"
+          >
+            Japan Track
+          </button>
+        </div>
+
+        <div
+          id="roadmapPanel"
+          role="tabpanel"
+          aria-labelledby="tab-year1"
+          class="rounded-2xl border border-slate-800 bg-slate-950/65 p-5 text-slate-200"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Filterable Planned / Starter Builds -->
+    <section id="blueprints" aria-labelledby="blueprintsHeading" class="space-y-5">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="space-y-1">
+          <h2 id="blueprintsHeading" class="text-2xl sm:text-3xl font-bold tracking-tight">
+            Planned / Starter Builds
+          </h2>
+          <p class="text-sm sm:text-base opacity-80">
+            These are starter blueprints, not completed projects. Checklists save in your browser.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div role="group" aria-label="Filter planned builds" class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-filter="anime"
+            class="filter-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition"
+          >
+            Anime Ideas
+          </button>
+          <button
+            type="button"
+            data-filter="dataset"
+            class="filter-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition"
+          >
+            Dataset
+          </button>
+          <button
+            type="button"
+            data-filter="japan"
+            class="filter-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition"
+          >
+            Japan Goal
+          </button>
+        </div>
+      </div>
+
+      <div id="blueprintGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2"></div>
+    </section>
+
+    <!-- Contact & Outreach Draft Generator -->
+    <section id="contact" aria-labelledby="contactHeading" class="space-y-5">
+      <div class="space-y-1">
+        <h2 id="contactHeading" class="text-2xl sm:text-3xl font-bold tracking-tight">
+          Contact &amp; Outreach Draft
+        </h2>
+        <p class="text-sm sm:text-base opacity-80">
+          Direct contact details and a quick builder for honest first messages.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Contact Card -->
+
+          <!-- Editable Placeholder Profiles -->
+          <div class="space-y-3">
+            <h3 class="text-base font-semibold text-white">Profile Links (replace placeholders)</h3>
+
+            <label class="block space-y-1 text-xs text-slate-300">
+              <span>Email (placeholder)</span>
+              <input
+                id="handleEmail"
+                type="email"
+                placeholder="your-email@example.com"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500"
+              />
+            </label>
+
+            <label class="block space-y-1 text-xs text-slate-300">
+              <span>GitHub (placeholder)</span>
+              <input
+                id="handleGithub"
+                type="text"
+                placeholder="github.com/your-username"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500"
+              />
+            </label>
+
+            <label class="block space-y-1 text-xs text-slate-300">
+              <span>LinkedIn (placeholder)</span>
+              <input
+                id="handleLinkedin"
+                type="text"
+                placeholder="linkedin.com/in/your-profile"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500"
+              />
+            </label>
+
+            <div id="profilePreviewLinks" class="flex flex-wrap gap-2 pt-1 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Outreach Draft Generator -->
+        <div class="theme-card rounded-2xl border border-indigo-400/25 bg-[#0e152b]/90 p-6 shadow-lg shadow-black/25 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="space-y-1">
+              <h3 class="text-lg font-semibold text-white">Outreach Draft Generator</h3>
+              <p class="text-xs sm:text-sm text-slate-300">
+                Draft a short, grounded note for internships, collaboration, or mentorship.
+              </p>
+            </div>
+
+            <label class="block space-y-1.5 text-xs text-slate-300">
+              <span>Audience</span>
+              <select
+                id="outreachAudience"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950/85 px-3.5 py-2.5 text-sm text-white cursor-pointer"
+              >
+                <option value="internship">Internship (entry-level learning)</option>
+                <option value="collaboration">Collaboration (small shared build)</option>
+                <option value="mentor">Mentor (direction and feedback)</option>
+              </select>
+            </label>
+
+            <label class="block space-y-1.5 text-xs text-slate-300">
+              <span>Draft message (editable)</span>
+              <textarea
+                id="outreachDraft"
+                rows="8"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950/85 p-3.5 text-sm leading-relaxed text-slate-100"
+              ></textarea>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-400">Updates automatically with your links.</span>
+            <button
+              id="copyDraftBtn"
+              type="button"
+              class="rounded-xl bg-sky-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-950 hover:bg-sky-400 transition"
+            >
+              Copy Draft
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/70 py-8 text-center text-xs opacity-75">
+    Ved Vikram Jagtap · Zeal Polytechnic, Pune · Diploma in AIML (Year 1)
+  </footer>
+
+  <!-- Live status toast (replaces alert) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-4 right-4 z-50 translate-y-3 opacity-0 rounded-xl border border-indigo-400/40 bg-slate-950/95 px-4 py-2.5 text-xs sm:text-sm font-medium text-white shadow-xl transition duration-200"
+  ></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      checklist: 'ved_aiml_blueprint_checks_v2',
+      handles: 'ved_aiml_handles_v2',
+      theme: 'ved_aiml_theme_v2'
+    };
+
+    const PHONE_NUMBER = '+91 9657508679';
+
+    // Theme presets persisted in localStorage
+    const THEME_PRESETS = {
+      tokyo: {
+        label: 'Tokyo Night',
+        bodyBg: '#070b18',
+        bodyText: '#f1f5f9',
+        headerBg: 'rgba(7, 11, 24, 0.86)',
+        headerBorder: 'rgba(129, 140, 248, 0.25)',
+        cardBg: 'rgba(15, 23, 46, 0.92)',
+        cardBorder: 'rgba(129, 140, 248, 0.28)',
+        selectBg: '#0f172a',
+        selectText: '#f8fafc',
+        backdrop:
+          'radial-gradient(60% 42% at 18% 0%, rgba(99, 102, 241, 0.24), transparent 70%), radial-gradient(48% 36% at 88% 8%, rgba(56, 189, 248, 0.14), transparent 72%), radial-gradient(45% 40% at 50% 100%, rgba(244, 63, 94, 0.10), transparent 70%)'
+      },
+      paper: {
+        label: 'Warm Paper',
+        bodyBg: '#f6f1e7',
+        bodyText: '#1e293b',
+        headerBg: 'rgba(246, 241, 231, 0.92)',
+        headerBorder: 'rgba(100, 116, 139, 0.40)',
+        cardBg: 'rgba(15, 23, 42, 0.95)',
+        cardBorder: 'rgba(51, 65, 85, 0.75)',
+        selectBg: '#fffdf9',
+        selectText: '#0f172a',
+        backdrop:
+          'radial-gradient(58% 42% at 15% 0%, rgba(245, 158, 11, 0.16), transparent 70%), radial-gradient(48% 38% at 88% 12%, rgba(99, 102, 241, 0.12), transparent 72%)'
+      },
+      forest: {
+        label: 'Forest Terminal',
+        bodyBg: '#06130e',
+        bodyText: '#ecfdf5',
+        headerBg: 'rgba(6, 19, 14, 0.88)',
+        headerBorder: 'rgba(52, 211, 153, 0.26)',
+        cardBg: 'rgba(10, 29, 22, 0.92)',
+        cardBorder: 'rgba(52, 211, 153, 0.30)',
+        selectBg: '#091f17',
+        selectText: '#ecfdf5',
+        backdrop:
+          'radial-gradient(60% 42% at 20% 0%, rgba(16, 185, 129, 0.22), transparent 70%), radial-gradient(45% 36% at 85% 10%, rgba(45, 212, 191, 0.12), transparent 72%)'
+      }
+    };
+
+    const ROADMAP_TABS = {
+      year1: {
+        title: 'Year 1 Foundation — Build steady basics',
+        summary:
+          'Focus on regular practice and clear understanding during year one at Zeal Polytechnic, Pune.',
+        points: [
+          'Summarize each class topic in short notes written in your own words.',
+          'Keep every exercise in a tidy folder with clear steps to run it.',
+          'Treat 72% in 10th grade as a starting point, not a ceiling.'
+        ]
+      },
+      habit: {
+        title: 'Build Habit — Finish small pieces',
+        summary:
+          'One small, finished exercise every month or two beats ten half-planned ideas.',
+        points: [
+          'Start with small inputs and clear outputs before chasing big goals.',
+          'Use familiar topics like anime so practice stays consistent.',
+          'Write three or four lines on what broke and how you fixed it.'
+        ]
+      },
+      japan: {
+        title: 'Japan Track — Prepare for the long run',
+        summary:
+          'Working in Japan rewards reliable work habits, clear notes, and steady language study.',
+        points: [
+          'Practice the language a little each day or week alongside diploma classes.',
+          'Build habits around punctuality, clean handoffs, and readable notes.',
+          'Move items out of Planned Builds only after they actually work.'
+        ]
+      }
+    };
+
+    // Explicitly planned/starter ideas — never presented as completed work
+    const STARTER_BUILDS = [
+      {
+        id: 'anime-watchlist-cleaner',
+        category: 'anime',
+        title: 'Anime Watchlist Cleaner',
+        idea: 'Remove duplicate titles from a personal watch list and count entries by genre.',
+        steps: [
+          'Create a short list of 10 to 15 anime titles',
+          'Pick one consistent format for titles and genres',
+          'Write down how to run it and one sample output'
+        ]
+      },
+      {
+        id: 'anime-quote-picker',
+        category: 'anime',
+        title: 'Anime Quote & Line Finder',
+        idea: 'Search saved anime lines by keyword or mood as a small text exercise.',
+        steps: [
+          'Prepare a small plain-text list of saved lines',
+          'Handle uppercase and lowercase matching cleanly',
+          'Show a clear message when nothing matches'
+        ]
+      },
+      {
+        id: 'starter-csv-check',
+        category: 'dataset',
+        title: 'First Dataset Check Notebook',
+        idea: 'Inspect a small public table for blank cells, odd values, and simple patterns.',
+        steps: [
+          'Pick one small public dataset',
+          'List missing cells and unexpected entries',
+          'Write three plain observations from the table'
+        ]
+      },
+      {
+        id: 'anime-similarity-starter',
+        category: 'japan',
+        title: 'Anime Tag Matcher + Study Log',
+        idea: 'Suggest similar anime by shared tags while tracking study notes for working in Japan.',
+        steps: [
+          'Add clean tags for 15 to 20 titles',
+          'Rank the top three matches by shared tags',
+          'Write five lines on the goal and limits'
+        ]
+      }
+    ];
+
+    let activeFilter = 'all';
+    let checkedSteps = {};
+    let toastTimer = null;
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('translate-y-3', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-3', 'opacity-0');
+      }, 2200);
+    }
+
+    /**
+     * Copy text using execCommand fallback so it works inside sandboxed iframes.
+     */
+    function copyTextSafe(text, successMessage) {
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.left = '-9999px';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch {
+        showToast('Could not copy automatically. Please copy manually.');
+      } finally {
+        document.body.removeChild(helper);
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Apply and optionally persist the active background theme.
+     */
+    function applyTheme(themeKey, persist = true) {
+      const resolvedKey = THEME_PRESETS[themeKey] ? themeKey : 'tokyo';
+      const preset = THEME_PRESETS[resolvedKey];
+
+      document.body.dataset.theme = resolvedKey;
+      document.body.style.backgroundColor = preset.bodyBg;
+      document.body.style.color = preset.bodyText;
+
+      const backdrop = document.getElementById('themeBackdrop');
+      if (backdrop) backdrop.style.background = preset.backdrop;
+
+      const header = document.getElementById('siteHeader');
+      if (header) {
+        header.style.backgroundColor = preset.headerBg;
+        header.style.borderBottomColor = preset.headerBorder;
+      }
+
+      const select = document.getElementById('themeSelect');
+      if (select) {
+        select.value = resolvedKey;
+        select.style.backgroundColor = preset.selectBg;
+        select.style.color = preset.selectText;
+        select.style.borderColor = preset.headerBorder;
+      }
+
+      document.querySelectorAll('.theme-card').forEach((card) => {
+        card.style.backgroundColor = preset.cardBg;
+        card.style.borderColor = preset.cardBorder;
+        card.style.color = '#f1f5f9';
+      });
+
+      if (persist) {
+        saveToStorage(STORAGE_KEYS.theme, resolvedKey);
+      }
+    }
+
+    function renderRoadmap(tabKey) {
+      const resolved = ROADMAP_TABS[tabKey] ? tabKey : 'year1';
+      const data = ROADMAP_TABS[resolved];
+
+      document.querySelectorAll('.roadmap-tab').forEach((btn) => {
+        const isActive = btn.dataset.roadmapTab === resolved;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = isActive
+          ? 'roadmap-tab rounded-xl px-4 py-3 text-sm font-semibold bg-indigo-500 text-white transition'
+          : 'roadmap-tab rounded-xl px-4 py-3 text-sm font-semibold border border-slate-700 bg-slate-900/90 text-slate-200 hover:border-indigo-400 transition';
+      });
+
+      const panel = document.getElementById('roadmapPanel');
+      if (!panel) return;
+      panel.setAttribute('aria-labelledby', `tab-${resolved}`);
+      panel.innerHTML = `
+        <h3 class="text-lg font-semibold text-white">${escapeHtml(data.title)}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">${escapeHtml(data.summary)}</p>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-100">
+          ${data.points
+            .map(
+              (point) => `
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-400"></span>
+              <span>${escapeHtml(point)}</span>
+            </li>`
+            )
+            .join('')}
+        </ul>
+      `;
+    }
+
+    function renderBlueprints() {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isActive = btn.dataset.filter === activeFilter;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.className = isActive
+          ? 'filter-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-indigo-500 text-white transition'
+          : 'filter-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border border-slate-700 bg-slate-900/90 text-slate-200 hover:border-indigo-400 transition';
+      });
+
+      const grid = document.getElementById('blueprintGrid');
+      if (!grid) return;
+
+      const items =
+        activeFilter === 'all'
+          ? STARTER_BUILDS
+          : STARTER_BUILDS.filter((item) => item.category === activeFilter);
+
+      grid.innerHTML = items
+        .map((item) => {
+          const doneCount = item.steps.filter((_, idx) => checkedSteps[`${item.id}:${idx}`]).length;
+          return `
+            <article class="theme-card rounded-2xl border border-indigo-400/25 bg-[#0e152b]/90 p-5 shadow-lg shadow-black/25 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-200 ring-1 ring-amber-400/35">
+                  Planned / Starter
+                </span>
+                <span class="text-xs text-slate-300">
+                  Checklist: ${doneCount}/${item.steps.length}
+                </span>
+              </div>
+
+              <div>
+                <h3 class="text-base sm:text-lg font-semibold text-white">${escapeHtml(item.title)}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-300">${escapeHtml(item.idea)}</p>
+              </div>
+
+              <ul class="space-y-2 border-t border-slate-800 pt-3">
+                ${item.steps
+                  .map((step, idx) => {
+                    const stepKey = `${item.id}:${idx}`;
+                    const checked = Boolean(checkedSteps[stepKey]);
+                    return `
+                      <li>
+                        <label class="flex items-start gap-3 rounded-xl p-2 text-sm text-slate-200 hover:bg-slate-900/70 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            data-step-key="${escapeHtml(stepKey)}"
+                            ${checked ? 'checked' : ''}
+                            class="mt-1 h-4 w-4 rounded border-slate-600 accent-indigo-500 cursor-pointer"
+                          />
+                          <span class="${checked ? 'line-through text-slate-400' : ''}">${escapeHtml(step)}</span>
+                        </label>
+                      </li>`;
+                  })
+                  .join('')}
+              </ul>
+            </article>
+          `;
+        })
+        .join('');
+
+      applyTheme(document.body.dataset.theme || 'tokyo', false);
+    }
+
+    function getHandles() {
+      return {
+        email: document.getElementById('handleEmail')?.value.trim() || '',
+        github: document.getElementById('handleGithub')?.value.trim() || '',
+        linkedin: document.getElementById('handleLinkedin')?.value.trim() || ''
+      };
+    }
+
+    function normalizeUrl(raw, prefix) {
+      if (!raw) return '';
+      if (/^https?:\/\//i.test(raw) || raw.startsWith('mailto:')) return raw;
+      return `${prefix}${raw}`;
+    }
+
+    function renderProfilePreviewLinks() {
+      const container = document.getElementById('profilePreviewLinks');
+      if (!container) return;
+      const handles = getHandles();
+
+      const entries = [
+        {
+          label: handles.email || 'Email (placeholder)',
+          href: handles.email ? `mailto:${handles.email}` : ''
+        },
+        {
+          label: handles.github || 'GitHub (placeholder)',
+          href: normalizeUrl(handles.github, 'https://')
+        },
+        {
+          label: handles.linkedin || 'LinkedIn (placeholder)',
+          href: normalizeUrl(handles.linkedin, 'https://')
+        }
+      ];
+
+      container.innerHTML = entries
+        .map((entry) =>
+          entry.href
+            ? `<a href="${escapeHtml(entry.href)}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-indigo-400/35 bg-indigo-500/15 px-3 py-1.5 text-indigo-200 hover:bg-indigo-500/25 transition">${escapeHtml(entry.label)}</a>`
+            : `<span class="rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-slate-400">${escapeHtml(entry.label)}</span>`
+        )
+        .join('');
+    }
+
+    function updateOutreachDraft() {
+      const audience = document.getElementById('outreachAudience')?.value || 'internship';
+      const draftBox = document.getElementById('outreachDraft');
+      if (!draftBox) return;
+
+      const handles = getHandles();
+      const contactLine = [
+        `Email: ${handles.email || '[your-email@example.com]'}`,
+        `GitHub: ${handles.github || '[github.com/your-username]'}`,
+        `LinkedIn: ${handles.linkedin || '[linkedin.com/in/your-profile]'}`
+      ].join(' | ');
+
+      const bodies = {
+        internship:
+          'I am looking for a small way to help—cleanup tasks, basic testing, or organizing notes—so I can learn from real work without overstating where I am.',
+        collaboration:
+          'I would like to pair up on a small anime text or dataset exercise so we both finish something from start to end.',
+        mentor:
+          'My long-term goal is to become a dependable AI/ML engineer and work in Japan. Which single habit matters most during year one?'
+      };
+
+      draftBox.value = [
+        'Hello,',
+        '',
+        'My name is Ved Vikram Jagtap. I am a first-year diploma student in AI & Machine Learning at Zeal Polytechnic, Pune (10th grade: 72%).',
+        bodies[audience] || bodies.internship,
+        '',
+        contactLine,
+        'Thank you,',
+        'Ved Vikram Jagtap'
+      ].join('\n');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      checkedSteps = loadFromStorage(STORAGE_KEYS.checklist, {});
+      const savedTheme = loadFromStorage(STORAGE_KEYS.theme, 'tokyo');
+      const savedHandles = loadFromStorage(STORAGE_KEYS.handles, null);
+
+      if (savedHandles) {
+        if (savedHandles.email) document.getElementById('handleEmail').value = savedHandles.email;
+        if (savedHandles.github) document.getElementById('handleGithub').value = savedHandles.github;
+        if (savedHandles.linkedin) document.getElementById('handleLinkedin').value = savedHandles.linkedin;
+      }
+
+      renderRoadmap('year1');
+      renderBlueprints();
+      renderProfilePreviewLinks();
+      updateOutreachDraft();
+      applyTheme(savedTheme, false);
+
+      document.getElementById('themeSelect')?.addEventListener('change', (event) => {
+        const nextTheme = event.target.value;
+        applyTheme(nextTheme, true);
+        showToast(`Theme: ${(THEME_PRESETS[nextTheme] || THEME_PRESETS.tokyo).label}`);
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn?.addEventListener('click', () => {
+        const willOpen = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !willOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu?.classList.add('hidden');
+          mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.querySelectorAll('.roadmap-tab').forEach((tab) => {
+        tab.addEventListener('click', () => renderRoadmap(tab.dataset.roadmapTab));
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter || 'all';
+          renderBlueprints();
+        });
+      });
+
+      document.getElementById('blueprintGrid')?.addEventListener('change', (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLInputElement) || !target.dataset.stepKey) return;
+        checkedSteps[target.dataset.stepKey] = target.checked;
+        saveToStorage(STORAGE_KEYS.checklist, checkedSteps);
+        renderBlueprints();
+      });
+
+      ['handleEmail', 'handleGithub', 'handleLinkedin'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('input', () => {
+          saveToStorage(STORAGE_KEYS.handles, getHandles());
+          renderProfilePreviewLinks();
+          updateOutreachDraft();
+        });
+      });
+
+      document.getElementById('outreachAudience')?.addEventListener('change', updateOutreachDraft);
+
+      document.getElementById('copyPhoneBtn')?.addEventListener('click', () => {
+        copyTextSafe(PHONE_NUMBER, 'Phone number copied.');
+      });
+
+      document.getElementById('copyDraftBtn')?.addEventListener('click', () => {
+        const text = document.getElementById('outreachDraft')?.value || '';
+        copyTextSafe(text, 'Outreach draft copied.');
+      });
+    });
+  </script>
+</body>
+</html>
